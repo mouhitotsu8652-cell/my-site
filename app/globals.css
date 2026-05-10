@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* アプリはライトテーマ基調（スクラップブックUI） */
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes page-from-left {
+  from {
+    transform: perspective(1200px) rotateY(-34deg);
+    opacity: 0.22;
+  }
+  to {
+    transform: perspective(1200px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes page-from-right {
+  from {
+    transform: perspective(1200px) rotateY(34deg);
+    opacity: 0.22;
+  }
+  to {
+    transform: perspective(1200px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-page-from-left {
+  animation: page-from-left 0.48s ease-out both;
+}
+
+.animate-page-from-right {
+  animation: page-from-right 0.48s ease-out both;
+}
+
+/* ホーム ⇔ エディター ページめくり風 */
+.flip-leave-home {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  animation: flip-leave-home 0.38s ease-in forwards;
+}
+
+.flip-enter-editor {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  animation: flip-enter-editor 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.flip-leave-editor {
+  transform-style: preserve-3d;
+  transform-origin: right center;
+  animation: flip-leave-editor 0.4s ease-in forwards;
+}
+
+.flip-enter-home {
+  transform-style: preserve-3d;
+  transform-origin: right center;
+  animation: flip-enter-home 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes flip-leave-home {
+  from {
+    transform: perspective(1600px) rotateY(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: perspective(1600px) rotateY(-86deg) translateZ(-60px);
+    opacity: 0.15;
+  }
+}
+
+@keyframes flip-enter-editor {
+  from {
+    transform: perspective(1600px) rotateY(82deg) translateZ(-40px);
+    opacity: 0.25;
+  }
+  to {
+    transform: perspective(1600px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes flip-leave-editor {
+  from {
+    transform: perspective(1600px) rotateY(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: perspective(1600px) rotateY(88deg) translateZ(-50px);
+    opacity: 0.12;
+  }
+}
+
+@keyframes flip-enter-home {
+  from {
+    transform: perspective(1600px) rotateY(-78deg) translateZ(-40px);
+    opacity: 0.28;
+  }
+  to {
+    transform: perspective(1600px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.editor-canvas-shell .book-stage {
+  transform-style: preserve-3d;
+}
+
+.animate-wb-peel {
+  animation: wb-peel 0.82s cubic-bezier(0.22, 1, 0.35, 1) forwards;
+}
+
+@keyframes wb-peel {
+  0% {
+    transform: perspective(1400px) rotateY(62deg) rotateX(4deg) scale(0.94);
+    opacity: 0.55;
+    box-shadow: 24px 8px 48px rgba(47, 76, 89, 0.25);
+  }
+  70% {
+    transform: perspective(1400px) rotateY(-6deg) rotateX(0deg) scale(1.01);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1400px) rotateY(0deg) rotateX(0deg) scale(1);
+    opacity: 1;
+    box-shadow: 8px 14px 36px rgba(47, 76, 89, 0.14);
+  }
+}
